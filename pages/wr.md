@@ -163,6 +163,13 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
         <div class="card-halftone-zigzag card-halftone"></div>
         <div class="card-halftone-right card-halftone"></div>
     </button>
+    <button href="#/wr/th20" data-game="th20" class="card-game">
+        <div class="card-bg-image"></div>
+        <span class="card-centered-text"></span>
+        <div class="card-zigzag-left"></div>
+        <div class="card-halftone-zigzag card-halftone"></div>
+        <div class="card-halftone-right card-halftone"></div>
+    </button>
 </div>
 
 [br]

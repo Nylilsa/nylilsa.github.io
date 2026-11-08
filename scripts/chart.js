@@ -9,7 +9,7 @@ const globalConfigs = {
     defaultGame: "th13",
     isPc98: false,
     pc98Games: ["th01", "th02", "th03", "th04", "th05"],
-    allGames: ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th09', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'],
+    allGames: ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th09', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18', 'th20'],
     baseJsonPath: "https://raw.githubusercontent.com/Nylilsa/wr-replays/refs/heads/main/json"
 }
 
@@ -93,6 +93,7 @@ const colorsForChart = {
     th16other: { "colors": ['#FF9FC9', '#50D030', '#FF8800', '#465CF0', 'd0#FF9FC9', 'd0#50D030', 'd0#FF8800', 'd0#465CF0', 'd1#FF9FC9', 'd1#50D030', 'd1#FF8800', 'd1#465CF0', 'd2#FF9FC9', 'd2#50D030', 'd2#FF8800', 'd2#465CF0'] },
     th17: { "colors": ['#FF4F51', '#8DFB78', '#7E59D9', 'd0#FF4F51', 'd0#8DFB78', 'd0#7E59D9', 'd1#FF4F51', 'd1#8DFB78', 'd1#7E59D9'] },
     th18: { "colors": ['#dc241f', '#afae17', '#888888', '#29b917'] },
+    th20: { "colors": ['#DC241F', 'd0#DC241F', '#348BD1', 'd0#348BD1', '#E6C52A', 'd0#E6C52A', '#29A34A', 'd0#29A34A', 'd1#DC241F', 'd2#DC241F', 'd1#348BD1', 'd2#348BD1', 'd1#E6C52A', 'd2#E6C52A', 'd1#29A34A', 'd2#29A34A'] },
 }
 
 
@@ -109,7 +110,7 @@ class Data {
         let length;
         this.radius = 3.5;
         if (color[0] == 'd') {
-            const dashedLength = [2, 4, 10, 17];
+            const dashedLength = [3, 6, 12, 18];
             const point = ['rect', 'triangle', 'rectRot', 'star'];
             const r = [4.5, 4.5, 4, 6];
             length = dashedLength[color[1]];
@@ -118,7 +119,7 @@ class Data {
             this.radius = r[color[1]];
             color = color.slice(2);
         }
-        this.borderWidth = 1;
+        this.borderWidth = 1.5;
         this.label = label;
         this.data = data;
         this.stepped = true;
@@ -468,7 +469,7 @@ function getOrCreateLegendList(id) {
         if (globalConfigs.gameCharacters.length > 4) {
             computedCharacters = '16.6666%';
         }
-        if (globalConfigs.game == 'th16' || globalConfigs.game == 'th08') {
+        if (globalConfigs.game == 'th16' || globalConfigs.game == 'th08' || globalConfigs.game == 'th20') {
             computedCharacters = '25%';
         }
         if (globalConfigs.game == 'th17') {
@@ -942,7 +943,7 @@ function styleGameSelectorButtons() {
     }
     const selector = document.getElementById("wr-game-buttons");
     // const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th09', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
-    const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
+    const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18', 'th20'];
     // const array = ['th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
     const width = selector.scrollWidth;
     const index = array.indexOf(globalConfigs.game);
@@ -1024,7 +1025,7 @@ function generateWRButtons() {
             section.style.gridTemplateRows = "";
             section.style.gridAutoFlow = "row";
         }
-        if (globalConfigs.game == "th16" && globalConfigs.selectedDifficulty != "Extra") {
+        if ((globalConfigs.game == "th16" && globalConfigs.selectedDifficulty != "Extra") || globalConfigs.game == "th20") {
             section.style.gridTemplateColumns = "repeat(4, 1fr)";
             section.style.gridTemplateRows = " repeat(4, 1fr)";
             section.style.gridAutoFlow = "row";
