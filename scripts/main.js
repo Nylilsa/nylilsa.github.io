@@ -13,7 +13,6 @@ function toggleSidebar(direction, forceClose) { //changes class of sidebar upon 
     const content = document.getElementById('content');
     const header = document.getElementById('header');
     const chart = document.getElementById('wr-chart-wrapper');
-    const wrButtons = document.getElementById('wr-game-buttons');
     const fade = document.getElementById("fade");
 
     const isLeft = direction === "left";
@@ -27,7 +26,6 @@ function toggleSidebar(direction, forceClose) { //changes class of sidebar upon 
         fade.classList.remove("sidebar-toggle");
         if (chart) {
             chart.style.maxWidth = '';
-            wrButtons.style.maxWidth = '';
         }
         content.style[`padding${paddingSide}`] = '';
         header.style[`padding${paddingSide}`] = '';
@@ -47,7 +45,6 @@ function toggleSidebar(direction, forceClose) { //changes class of sidebar upon 
     if (chart) {
         const maxWidthVal = 'calc(max(1030px, calc(88vw - var(--sidebar-width) + 3vmax))';
         chart.style.maxWidth = maxWidthVal;
-        wrButtons.style.maxWidth = maxWidthVal;
     }
 
 }
@@ -244,7 +241,7 @@ function initListeners() {
         const button = event.target.closest(".dropdown-toggle");
         if (!button) return;
         const content = document.getElementById(button.getAttribute("aria-controls"));
-        if (content.classList.contains("collapsing")) return;
+        if (!content || content.classList.contains("collapsing")) return;
         const isExpanded = button.getAttribute("aria-expanded") === "true";
 
         button.setAttribute("aria-expanded", String(!isExpanded));

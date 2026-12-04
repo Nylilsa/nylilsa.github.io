@@ -925,31 +925,58 @@ function styleGameDifficultyButtons(allDifficulties) {
 }
 
 function styleGameSelectorButtons() {
-    const parent = document.getElementsByClassName("card-game");
-    for (let i = 0; i < parent.length; i++) {
-        const button = parent[i];
+    const buttons = document.querySelectorAll("#wr-game-list .card-game");
+
+    for (let i = 0; i < buttons.length; i++) {
+        const button = buttons[i];
         const btndata = button.dataset.game;
-        button.style.backgroundColor = gameColors[btndata];
-        button.title = `${names1[btndata]["jp"]} 〜 ${names1[btndata]["en"]}`
-        button.children[0].style.backgroundImage = `url(assets/thcovers/smaller/${btndata}.jpg)`;
-        button.children[2].style.backgroundColor = gameColors[btndata];
-        button.children[1].innerText = names1[btndata]["jp"];
-        button.children[1].style.backgroundColor = colorRGB(-64, 0.2, btndata);
-        button.children[4].style.backgroundColor = gameColors[btndata];
+
+        // button.style.backgroundColor = gameColors[btndata];
+        button.title = `${names1[btndata]["jp"]} 〜 ${names1[btndata]["en"]}`;
+
+        button.innerHTML += `
+            <img src="assets/thcovers/smaller/${btndata}.jpg" class="wr-game-image" alt="">
+            <span class="game-names">
+                <span>${names1[btndata]["en"]}</span>
+                <span>${names1[btndata]["jp"]}</span>
+            </span>
+        `;
+
         button.addEventListener("click", selectGame);
-        function selectGame() {
-            window.location.hash = `#${this.dataset.game}`;
-        }
     }
-    const selector = document.getElementById("wr-game-buttons");
-    // const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th09', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
-    const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18', 'th20'];
-    // const array = ['th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
-    const width = selector.scrollWidth;
-    const index = array.indexOf(globalConfigs.game);
-    const max = array.length;
-    const number = index / max * width;
-    selector.scrollLeft = number;
+
+    function selectGame() {
+        window.location.hash = `#${this.dataset.game}`;
+    }
+
+    const selector = document.getElementById("wr-game-selector");
+    const trigger = document.getElementById("wr-game-trigger");
+    const list = document.getElementById("wr-game-list");
+
+    function updateSelectedGame(game) {
+        const button = document.querySelector(`#wr-game-list [data-game="${game}"]`);
+        if (!button) return;
+        document.getElementById("wr-game-image").src = `assets/thcovers/smaller/${game}.jpg`;
+        document.getElementById("wr-game-name-en").innerText = names1[game]["en"];
+        document.getElementById("wr-game-name-jp").innerText = names1[game]["jp"];
+        buttons.forEach(option => {
+            option.setAttribute("aria-selected", option.dataset.game === game);
+        });
+    }
+
+    trigger.addEventListener("click", () => {
+        const isOpen = !list.hidden;
+        list.hidden = isOpen;
+        trigger.setAttribute("aria-expanded", String(!isOpen));
+    });
+    document.addEventListener("click", event => {
+        if (!selector.contains(event.target)) {
+            list.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    updateSelectedGame(globalConfigs.game);
 }
 
 function setButtonLogic(id) {
