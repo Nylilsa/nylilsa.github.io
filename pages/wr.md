@@ -33,7 +33,7 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
             <img id="wr-game-image" class="wr-game-image" src="assets/thcovers/smaller/th13.jpg" alt="">
             <span id="wr-game-name" class="game-names"><span id="wr-game-name-en"></span><span id="wr-game-name-jp"></span></span>
         </button>
-        <div id="wr-game-list" role="listbox" aria-label="Select game" hidden>
+        <div id="wr-game-list" class="wr-dropdown" role="listbox" aria-label="Select game" hidden>
             <button type="button" class="card-game" data-game="th01" role="option"></button>
             <button type="button" class="card-game" data-game="th02" role="option"></button>
             <button type="button" class="card-game" data-game="th03" role="option"></button>
@@ -56,56 +56,48 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
         </div>
     </div>
     <span>Difficulty Selection</span>
-    <div id="wr-difficulty-buttons" class="toggle-buttons"></div>
+    <div id="wr-difficulty-buttons" class="toggle-buttons wr-selectable"></div>
     <span>Record Verification</span>
-    <div id="wr-toggle-switch" class="toggle-buttons" style="margin-bottom: 1em"></div>
+    <div id="wr-toggle-switch" class="toggle-buttons wr-selectable" style="margin-bottom: 1em"></div>
 </div>
 
 ## Charts & Tables
-
-<div id="wr-chart-wrapper"></div>
-<div id="legend-toggle-all" style="min-height:10px"></div>
-<div id="legend-container"></div>
-
-[hr_major]
-
-[br]
-
-[canvas]
-
-<section id='main-wr-tables' style="display: grid; justify-items: stretch; justify-content: center;">
-<div id="wr-table-buttons"></div>
-<div id="wr-tables"></div>
-</section>
-
-[br]
+<div class="wr-fieldset">
+    <div id="wr-chart-wrapper"></div>
+    <div id="legend-toggle-all" style="min-height:10px"></div>
+    <div id="legend-container"></div>   
+    [hr_major]  
+    [canvas]    
+    <section id='main-wr-tables' style="display: grid; justify-items: stretch; justify-content: center;">
+    <div id="wr-table-buttons"></div>
+    <div id="wr-tables"></div>
+    </section>
+</div>
 
 ## Player search
 [hr_major]
 
-Choose a player name from the menu below to show their WRs. You can [hl2]filter the name[/hl2] by typing in the input field. The number next to it shows [hl2]the number of name matches[/hl2]. For the best experience please view this on either landscape mode, or view this on your desktop. A few columns are [hl2]hidden[/hl2] in the table due to the small width of mobile.
-<div class="input-wrapper">
-  <div class="number-wrapper">
-    <div style="display: table;">
-      <output id="nameCount" name="result" for="nameDropdown"></output>
+<div class="wr-fieldset">
+    <span>Player search</span>
+    <div class="wr-player-search">
+        <input type="text" id="filterInput" placeholder="Search player by name..." autocomplete="off">
     </div>
-    <input type="text" id="filterInput" placeholder="Type to filter options..." list="nameDropdown" />
-  </div>
-  <div class="number-wrapper">
-    <div style="display: table;">
-      <output id="wrCount" name="result" for="nameDropdown"></output>
+    <span>Matching players: <span id="playerTotal"></span></span>
+    <!--- todo: make it so japanese name (and aliases but thats for later) are shown in it too--->
+    <div id="nameDropdown" class="wr-player-selector"></div>
+    <span>Selected player</span>
+    <div id="scoreInfo">
+        <div class="wr-selected-player"> <!--use this to display other info, e.g. aggregate by diff or game or first wr/last wr etc etc-->
+            <span id="selectedPlayerName">No player selected...</span>
+            [hr_major]
+            <div class="wr-replay-count">
+                <span>Replay entries</span>
+                <output id="wrCount" name="result" for="scoresTable">0</output>
+            </div>
+        </div>
+        <div id="scoresTable"></div>
     </div>
-    <select id="nameDropdown">
-      <option value="" id="dropdown" disabled>Select a name</option>
-    </select>
-  </div>
 </div>
-<div id="scoreInfo">
-  <div id="scoresTable"></div>
-</div>
-
-
-[br]
 
 ## Credits
 [hr_major]

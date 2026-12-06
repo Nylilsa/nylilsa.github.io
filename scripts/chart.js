@@ -688,58 +688,97 @@ function removeInvalidEntries(data) {
     return data;
 }
 
+
+
 function createDropdown(allPlayerData) {
     const filterInput = document.getElementById('filterInput');
     const dropdown = document.getElementById('nameDropdown');
-    const scoresTable = document.getElementById('scoresTable');
-    const scoreInfo = document.getElementById('scoreInfo');
-    const nameCount = document.getElementById('nameCount');
+    const playerTotal = document.getElementById('playerTotal');
+    const selectedPlayerName = document.getElementById('selectedPlayerName');
+
     const sortedEntries = Object.entries(allPlayerData).sort((a, b) => {
         return a[1].name_en.localeCompare(b[1].name_en);
     });
+
     const sortedDataArray = sortedEntries.map(entry => ({ [entry[0]]: entry[1] }));
+
+    // Create player buttons
     for (const obj of sortedDataArray) {
         const id = Object.keys(obj)[0];
         const value = obj[id];
-        const option = document.createElement('option');
+
+        const nameField = document.createElement('button');
         const name = createName(value, true);
-        option.value = name;
-        option.textContent = name;
-        option.dataset.searchName = createName(value, false);
-        option.dataset.id = id;
-        dropdown.appendChild(option);
+
+        nameField.value = name;
+        nameField.textContent = name;
+        nameField.dataset.searchName = createName(value, false).toLowerCase();
+        nameField.dataset.id = id;
+        nameField.type = 'button';
+        nameField.classList.add('wr-selectable');
+        nameField.setAttribute('aria-pressed', 'false');
+
+        dropdown.appendChild(nameField);
     }
-    if (!isNaN(Number(localStorage.selectedWRId))) {
-        let a = document.querySelector(`[data-id="${localStorage.selectedWRId}"]`);
-        if (!a) { // if tag does not exists for whatever reason, default to 0
-            localStorage.selectedWRId = 0;
-            a = document.querySelector(`[data-id="${localStorage.selectedWRId}"]`);
-        }
-        a.selected = "selected";
-        makeTable(localStorage.selectedWRId);
+
+    const playerButtons = dropdown.querySelectorAll('button[data-id]');
+
+    // Select player
+    function selectPlayer(id) {
+        const button = Array.from(playerButtons).find(option => option.dataset.id === String(id));
+        if (!button) return;
+        dropdown.querySelectorAll('button[data-id]').forEach(option => {
+            option.classList.remove('selected-full');
+            option.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('selected-full');
+        button.setAttribute('aria-pressed', 'true');
+
+        selectedPlayerName.textContent = button.textContent;
+
+        localStorage.selectedWRId = id;
+
+        makeTable(id);
     }
-    dropdown.addEventListener('change', (event) => {
-        const selectedId = event.target.selectedOptions[0].dataset.id;
-        localStorage.selectedWRId = selectedId;
-        makeTable(selectedId);
+
+    // Load previous selection from localStorage
+    let initialId = localStorage.selectedWRId;
+    const isInitialPlayerIdValid = Array.from(playerButtons).some(button => button.dataset.id === String(initialId));
+    if (!initialId || !isInitialPlayerIdValid) {
+        initialId = 0; // id=0 is ME :D
+    }
+
+    selectPlayer(initialId);
+
+    // Update when a player is clicked
+    dropdown.addEventListener('click', event => {
+        const button = event.target.closest('button[data-id]');
+
+        if (!button || !dropdown.contains(button)) return;
+
+        selectPlayer(button.dataset.id);
     });
+
+    // Filter players when typing
     filterInput.addEventListener('input', () => {
         let matches = 0;
-        const filterValue = filterInput.value.toLowerCase();
-        const options = dropdown.options;
-        for (let i = 1; i < options.length; i++) {
-            if (options[i].dataset.searchName.includes(filterValue)) {
-                options[i]?.classList?.remove('hidden'); // Show matching option
+        const filterValue = filterInput.value.toLowerCase().trim();
+
+        playerButtons.forEach(button => {
+            const isMatch = button.dataset.searchName.includes(filterValue);
+
+            button.classList.toggle('hidden', !isMatch);
+
+            if (isMatch) {
                 matches++;
-            } else {
-                options[i]?.classList?.add('hidden'); // Hide non-matching option
             }
-        }
-        nameCount.innerText = matches;
+        });
+
+        playerTotal.textContent = matches;
     });
-
-    nameCount.innerText = Object.entries(allPlayerData).length - 1; // minus 1 bc first entry doesnt count
-
+    // Initial matching player count
+    playerTotal.textContent = playerButtons.length;
     async function makeTable(id) {
         id = Number(id);
         const playerInfo = (await fetchData(`${globalConfigs.baseJsonPath}/players.json`))[id];

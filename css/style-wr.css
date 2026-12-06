@@ -20,12 +20,13 @@
     transition: all 0.2s linear;
 }
 
-.toggle-buttons button:hover {
+.wr-selectable:hover {
     background-color: var(--clr-default);
     color: var(--clr-text-normal);
 }
 
-.toggle-buttons .selected-full {
+.wr-player-selector>.selected-full,
+.wr-selectable>.selected-full {
     background-color: var(--clr-default);
     color: var(--clr-text-normal);
 }
@@ -213,20 +214,8 @@
     flex-grow: 1;
 }
 
-.input-wrapper {
-    display: grid;
-    width: calc(clamp(200px, 30vw, 600px));
-    margin-inline: auto;
-    justify-content: center;
-}
-
-.number-wrapper {
-    display: flex;
-    margin-bottom: 1rem;
-}
-
 output {
-    border: 1px var(--clr-default) solid;
+    /* border: 1px var(--clr-default) solid; */
     padding-inline: 0.5rem;
     display: table-cell;
     vertical-align: middle;
@@ -311,7 +300,6 @@ output {
 
 #wr-game-selector {
     position: relative;
-
 }
 
 .wr-game-image {
@@ -330,20 +318,11 @@ output {
     }
 }
 
-/* #wr-game-name-en {
-    font-weight: bold;
-    font-family: var(--ff-primary);
-} */
-
 #wr-game-name-jp {
     font-size: 0.85em;
 }
 
-.wr-game-arrow {
-    margin-left: auto;
-}
-
-#wr-game-list {
+.wr-dropdown {
     background-color: var(--clr-background-sub-element);
     position: absolute;
     z-index: var(--z-dropdown);
@@ -352,22 +331,83 @@ output {
     width: 100%;
     max-height: 300px;
     overflow-y: auto;
+
+    & [hidden] {
+        display: none;
+    }
+
+    & .card-game {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        text-align: left;
+
+    }
 }
 
-#wr-game-list[hidden] {
-    display: none;
-}
-
-#wr-game-list .card-game {
-    display: flex;
-    align-items: center;
+.wr-player-selector {
+    background-color: var(--clr-background-sub-element);
+    z-index: var(--z-dropdown);
     width: 100%;
-    cursor: pointer;
-    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
+
+    & [hidden] {
+        display: none;
+    }
 }
 
-#wr-game-list,
+.wr-dropdown,
 .card-game {
     outline: 1px var(--clr-default) solid;
     /* cleanup pls*/
+}
+
+.wr-player-search {
+    display: flex;
+    flex-direction: column;
+}
+
+.wr-player-search input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wr-replay-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wr-player-selector {
+    max-height: 200px;
+}
+
+.wr-player-selector button {
+    display: block;
+    width: 100%;
+    padding: 4px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--clr-text-normal);
+    cursor: pointer;
+}
+
+.wr-selected-player {
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    border: 1px var(--clr-default) solid;
+}
+
+.wr-selected-player span {
+    display: block;
+    font-family: var(--ff-primary);
+    font-size: var(--fs-600);
+}
+
+.wr-player-table,
+.main-wr-tables {
+    margin-top: 1rem;
 }

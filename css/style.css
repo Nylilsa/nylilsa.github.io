@@ -251,7 +251,7 @@ a[target=_blank]:hover::after {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 #fade {
