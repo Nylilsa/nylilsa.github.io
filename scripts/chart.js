@@ -688,58 +688,97 @@ function removeInvalidEntries(data) {
     return data;
 }
 
+
+
 function createDropdown(allPlayerData) {
     const filterInput = document.getElementById('filterInput');
     const dropdown = document.getElementById('nameDropdown');
-    const scoresTable = document.getElementById('scoresTable');
-    const scoreInfo = document.getElementById('scoreInfo');
-    const nameCount = document.getElementById('nameCount');
+    const playerTotal = document.getElementById('playerTotal');
+    const selectedPlayerName = document.getElementById('selectedPlayerName');
+
     const sortedEntries = Object.entries(allPlayerData).sort((a, b) => {
         return a[1].name_en.localeCompare(b[1].name_en);
     });
+
     const sortedDataArray = sortedEntries.map(entry => ({ [entry[0]]: entry[1] }));
+
+    // Create player buttons
     for (const obj of sortedDataArray) {
         const id = Object.keys(obj)[0];
         const value = obj[id];
-        const option = document.createElement('option');
+
+        const nameField = document.createElement('button');
         const name = createName(value, true);
-        option.value = name;
-        option.textContent = name;
-        option.dataset.searchName = createName(value, false);
-        option.dataset.id = id;
-        dropdown.appendChild(option);
+
+        nameField.value = name;
+        nameField.textContent = name;
+        nameField.dataset.searchName = createName(value, false).toLowerCase();
+        nameField.dataset.id = id;
+        nameField.type = 'button';
+        nameField.classList.add('wr-selectable');
+        nameField.setAttribute('aria-pressed', 'false');
+
+        dropdown.appendChild(nameField);
     }
-    if (!isNaN(Number(localStorage.selectedWRId))) {
-        let a = document.querySelector(`[data-id="${localStorage.selectedWRId}"]`);
-        if (!a) { // if tag does not exists for whatever reason, default to 0
-            localStorage.selectedWRId = 0;
-            a = document.querySelector(`[data-id="${localStorage.selectedWRId}"]`);
-        }
-        a.selected = "selected";
-        makeTable(localStorage.selectedWRId);
+
+    const playerButtons = dropdown.querySelectorAll('button[data-id]');
+
+    // Select player
+    function selectPlayer(id) {
+        const button = Array.from(playerButtons).find(option => option.dataset.id === String(id));
+        if (!button) return;
+        dropdown.querySelectorAll('button[data-id]').forEach(option => {
+            option.classList.remove('selected-full');
+            option.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('selected-full');
+        button.setAttribute('aria-pressed', 'true');
+
+        selectedPlayerName.textContent = button.textContent;
+
+        localStorage.selectedWRId = id;
+
+        makeTable(id);
     }
-    dropdown.addEventListener('change', (event) => {
-        const selectedId = event.target.selectedOptions[0].dataset.id;
-        localStorage.selectedWRId = selectedId;
-        makeTable(selectedId);
+
+    // Load previous selection from localStorage
+    let initialId = localStorage.selectedWRId;
+    const isInitialPlayerIdValid = Array.from(playerButtons).some(button => button.dataset.id === String(initialId));
+    if (!initialId || !isInitialPlayerIdValid) {
+        initialId = 0; // id=0 is ME :D
+    }
+
+    selectPlayer(initialId);
+
+    // Update when a player is clicked
+    dropdown.addEventListener('click', event => {
+        const button = event.target.closest('button[data-id]');
+
+        if (!button || !dropdown.contains(button)) return;
+
+        selectPlayer(button.dataset.id);
     });
+
+    // Filter players when typing
     filterInput.addEventListener('input', () => {
         let matches = 0;
-        const filterValue = filterInput.value.toLowerCase();
-        const options = dropdown.options;
-        for (let i = 1; i < options.length; i++) {
-            if (options[i].dataset.searchName.includes(filterValue)) {
-                options[i]?.classList?.remove('hidden'); // Show matching option
+        const filterValue = filterInput.value.toLowerCase().trim();
+
+        playerButtons.forEach(button => {
+            const isMatch = button.dataset.searchName.includes(filterValue);
+
+            button.classList.toggle('hidden', !isMatch);
+
+            if (isMatch) {
                 matches++;
-            } else {
-                options[i]?.classList?.add('hidden'); // Hide non-matching option
             }
-        }
-        nameCount.innerText = matches;
+        });
+
+        playerTotal.textContent = matches;
     });
-
-    nameCount.innerText = Object.entries(allPlayerData).length - 1; // minus 1 bc first entry doesnt count
-
+    // Initial matching player count
+    playerTotal.textContent = playerButtons.length;
     async function makeTable(id) {
         id = Number(id);
         const playerInfo = (await fetchData(`${globalConfigs.baseJsonPath}/players.json`))[id];
@@ -783,7 +822,7 @@ function createDropdown(allPlayerData) {
 
         const table = document.createElement("table");
         const tblBody = document.createElement("tbody");
-        const headers = ["#", "Game", "Difficulty", "Shot/Route", "Score", "Player", "Date"];
+        const headers = ["#", "Game", "Difficulty", "Shot/Route", "Score", "Date"];
         for (let j = 0; j < selectedEntries.length; j++) { // rows
             let row = document.createElement("tr");
             const entry = selectedEntries[j];
@@ -832,8 +871,7 @@ function createDropdown(allPlayerData) {
                         }
                         break;
                     }
-                    case 5: { cellText = document.createTextNode(`${fullName}`); break; }
-                    case 6: { cellText = document.createTextNode(`${dateFormatted}`); break; }
+                    case 5: { cellText = document.createTextNode(`${dateFormatted}`); break; }
                     default: { console.error(`Oops, something went wrong.`) }
                 }
                 cell.appendChild(cellText);
@@ -845,7 +883,6 @@ function createDropdown(allPlayerData) {
             table.style.marginInline = "auto";
             scoresTable.replaceChildren(table);
         }
-        scoreInfo.style.display = 'block';
     }
 }
 
@@ -861,6 +898,7 @@ function styleToggleSwitch() {
     const state = JSON.parse(localStorage.hideUnverified);
     for (let i = 0; i < 2; i++) {
         const createButton = document.createElement("button");
+        createButton.classList.add('wr-selectable');
         createButton.innerText = options[i];
         createButton.id = ids[i];
         createButton.addEventListener("click", function () {
@@ -902,7 +940,7 @@ function styleGameDifficultyButtons(allDifficulties) {
     const diffSelector = document.getElementById("wr-difficulty-buttons");
     allDifficulties.forEach(difficulty => {
         const createButton = document.createElement("button");
-        createButton.setAttribute("class", difficulty);
+        createButton.classList.add('wr-selectable');
         createButton.innerText = difficulty;
         createButton.dataset.difficulty = difficulty;
         createButton.addEventListener("click", selectDifficulty);
@@ -925,31 +963,58 @@ function styleGameDifficultyButtons(allDifficulties) {
 }
 
 function styleGameSelectorButtons() {
-    const parent = document.getElementsByClassName("card-game");
-    for (let i = 0; i < parent.length; i++) {
-        const button = parent[i];
+    const buttons = document.querySelectorAll("#wr-game-list .card-game");
+
+    for (let i = 0; i < buttons.length; i++) {
+        const button = buttons[i];
         const btndata = button.dataset.game;
-        button.style.backgroundColor = gameColors[btndata];
-        button.title = `${names1[btndata]["jp"]} 〜 ${names1[btndata]["en"]}`
-        button.children[0].style.backgroundImage = `url(assets/thcovers/smaller/${btndata}.jpg)`;
-        button.children[2].style.backgroundColor = gameColors[btndata];
-        button.children[1].innerText = names1[btndata]["jp"];
-        button.children[1].style.backgroundColor = colorRGB(-64, 0.2, btndata);
-        button.children[4].style.backgroundColor = gameColors[btndata];
+
+        // button.style.backgroundColor = gameColors[btndata];
+        button.title = `${names1[btndata]["jp"]} 〜 ${names1[btndata]["en"]}`;
+
+        button.innerHTML += `
+            <img src="assets/thcovers/smaller/${btndata}.jpg" class="wr-game-image" alt="">
+            <span class="game-names">
+                <span>${names1[btndata]["en"]}</span>
+                <span>${names1[btndata]["jp"]}</span>
+            </span>
+        `;
+
         button.addEventListener("click", selectGame);
-        function selectGame() {
-            window.location.hash = `#${this.dataset.game}`;
-        }
     }
-    const selector = document.getElementById("wr-game-buttons");
-    // const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th09', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
-    const array = ['th01', 'th02', 'th03', 'th04', 'th05', 'th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18', 'th20'];
-    // const array = ['th06', 'th07', 'th08', 'th10', 'th11', 'th12', 'th128', 'th13', 'th14', 'th15', 'th16', 'th17', 'th18'];
-    const width = selector.scrollWidth;
-    const index = array.indexOf(globalConfigs.game);
-    const max = array.length;
-    const number = index / max * width;
-    selector.scrollLeft = number;
+
+    function selectGame() {
+        window.location.hash = `#${this.dataset.game}`;
+    }
+
+    const selector = document.getElementById("wr-game-selector");
+    const trigger = document.getElementById("wr-game-trigger");
+    const list = document.getElementById("wr-game-list");
+
+    function updateSelectedGame(game) {
+        const button = document.querySelector(`#wr-game-list [data-game="${game}"]`);
+        if (!button) return;
+        document.getElementById("wr-game-image").src = `assets/thcovers/smaller/${game}.jpg`;
+        document.getElementById("wr-game-name-en").innerText = names1[game]["en"];
+        document.getElementById("wr-game-name-jp").innerText = names1[game]["jp"];
+        buttons.forEach(option => {
+            option.setAttribute("aria-selected", option.dataset.game === game);
+        });
+    }
+
+    trigger.addEventListener("click", () => {
+        const isOpen = !list.hidden;
+        list.hidden = isOpen;
+        trigger.setAttribute("aria-expanded", String(!isOpen));
+    });
+    document.addEventListener("click", event => {
+        if (!selector.contains(event.target)) {
+            list.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    updateSelectedGame(globalConfigs.game);
 }
 
 function setButtonLogic(id) {

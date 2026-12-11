@@ -2,7 +2,7 @@
 # WR History Progression
 [hr_major]  
 
-[thereweresigns=font-size: 1.25em;border-left-width: 1.5em;border-color: var(--clr-hr-major);border-style: solid;border-width: 1px 1px 1px 0.4em;padding-left: 0.4em;padding-right: 0.2em;padding-block: 0.1em;background-color: var(--clr-background-element);margin-bottom:1em;]
+<!-- [thereweresigns=font-size: 1.25em;border-left-width: 1.5em;border-color: var(--clr-hr-major);border-style: solid;border-width: 1px 1px 1px 0.4em;padding-left: 0.4em;padding-right: 0.2em;padding-block: 0.1em;background-color: var(--clr-background-element);margin-bottom:1em;]
 Hi everyone, <br><br>
 
 [strike]This WR History page has not been updated since September 2025, and I am well-aware of it. I have been in the process of making big changes to the backend of this. Please bear in mind this is mainly done by one individual who also has their own things going on.[/strike] <br><br>
@@ -11,7 +11,7 @@ UPDATE (2026-10-14) The backend changes have been finished. A lot of categories 
 
 For inquiries regarding this webpage, please [jumpto=/me/contact]contact me[/jumpto]. I really appreciate all the support and positive comments I've received, thank you everyone for who has supported my site and I <3
 
-[/butyouignoredthem]
+[/butyouignoredthem] -->
 
 
 A comprehensive Touhou world records tracker, updated every so often. This page includes an interactive graph and a table of your selected game. For best viewing experience I recommend viewing this on [hl2]desktop[/hl2]. A few columns are [hl2]hidden[/hl2] in the table due to the small width of mobile.
@@ -25,206 +25,83 @@ A comprehensive Touhou world records tracker, updated every so often. This page 
 
 If there are any inaccuracies on this page, or if you have a missing replay, then please [jumpto=/me/contact]contact me[/jumpto] about it !
 
-## Game
-[hr_major]
-
-
-<div id="wr-game-buttons">
-    <button href="#/wr/th01" data-game="th01" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th02" data-game="th02" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th03" data-game="th03" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th04" data-game="th04" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th05" data-game="th05" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th06" data-game="th06" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th07" data-game="th07" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th08" data-game="th08" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <!-- <button href="#/wr/th09" data-game="th09" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button> -->
-    <button href="#/wr/th10" data-game="th10" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th11" data-game="th11" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th12" data-game="th12" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th128" data-game="th128" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th13" data-game="th13" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th14" data-game="th14" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th15" data-game="th15" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th16" data-game="th16" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th17" data-game="th17" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th18" data-game="th18" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
-    <button href="#/wr/th20" data-game="th20" class="card-game">
-        <div class="card-bg-image"></div>
-        <span class="card-centered-text"></span>
-        <div class="card-zigzag-left"></div>
-        <div class="card-halftone-zigzag card-halftone"></div>
-        <div class="card-halftone-right card-halftone"></div>
-    </button>
+## Dataset selection
+<div class="wr-fieldset">
+    <span>Game Selection</span>
+    <div id="wr-game-selector" class="dropdown-toggle">
+        <button id="wr-game-trigger" class="card-game" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="wr-game-list">
+            <img id="wr-game-image" class="wr-game-image" src="assets/thcovers/smaller/th13.jpg" alt="">
+            <span id="wr-game-name" class="game-names"><span id="wr-game-name-en"></span><span id="wr-game-name-jp"></span></span>
+        </button>
+        <div id="wr-game-list" class="wr-dropdown" role="listbox" aria-label="Select game" hidden>
+            <button type="button" class="card-game wr-selectable" data-game="th01" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th02" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th03" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th04" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th05" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th06" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th07" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th08" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th10" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th11" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th12" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th128" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th13" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th14" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th15" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th16" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th17" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th18" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th20" role="option"></button>
+        </div>
+    </div>
+    <span>Difficulty Selection</span>
+    <div id="wr-difficulty-buttons" class="toggle-buttons"></div>
+    <span>Record Verification</span>
+    <div id="wr-toggle-switch" class="toggle-buttons" style="margin-bottom: 1em"></div>
 </div>
 
-[br]
-
-## Chart & Tables
-[hr_major]
-<div id="wr-toggle-switch" class="toggle-buttons" style="margin-bottom: 1em"></div>
-<div id="wr-difficulty-buttons" class="toggle-buttons"></div>
-[br]
-
-<div id="wr-chart-wrapper"></div>
-<div id="legend-toggle-all" style="min-height:10px"></div>
-<div id="legend-container"></div>
-
-[br]
-
-[hr_major]
-
-[br]
-
-[canvas]
-
-<section id='main-wr-tables' style="display: grid; justify-items: stretch; justify-content: center;">
-<div id="wr-table-buttons"></div>
-<div id="wr-tables"></div>
-</section>
-
-[br]
+## Charts & Tables
+<div class="wr-fieldset">
+    <div id="wr-chart-wrapper"></div>
+    <div id="legend-toggle-all" style="min-height:10px"></div>
+    <div id="legend-container"></div>   
+    [hr_major]  
+    [canvas]    
+    <section id='main-wr-tables' style="display: grid; justify-items: stretch; justify-content: center;">
+    <div id="wr-table-buttons"></div>
+    <div id="wr-tables"></div>
+    </section>
+</div>
 
 ## Player search
 [hr_major]
 
-Choose a player name from the menu below to show their WRs. You can [hl2]filter the name[/hl2] by typing in the input field. The number next to it shows [hl2]the number of name matches[/hl2]. For the best experience please view this on either landscape mode, or view this on your desktop. A few columns are [hl2]hidden[/hl2] in the table due to the small width of mobile.
-<div class="input-wrapper">
-  <div class="number-wrapper">
-    <div style="display: table;">
-      <output id="nameCount" name="result" for="nameDropdown"></output>
+<div class="wr-fieldset">
+    <span>Player search</span>
+    <div class="wr-player-search">
+        <input type="text" id="filterInput" placeholder="Search player by name..." autocomplete="off">
     </div>
-    <input type="text" id="filterInput" placeholder="Type to filter options..." list="nameDropdown" />
-  </div>
-  <div class="number-wrapper">
-    <div style="display: table;">
-      <output id="wrCount" name="result" for="nameDropdown"></output>
+    <span>Matching players: <span id="playerTotal"></span></span>
+    <!--- todo: make it so japanese name (and aliases but thats for later) are shown in it too--->
+    <div id="nameDropdown" class="wr-player-selector"></div>
+    [hr_major]
+    <div id="scoreInfo">
+        <div class="wr-selected-player"> <!--use this to display other info, e.g. aggregate by diff or game or first wr/last wr etc etc-->
+            <span id="selectedPlayerName">No player selected...</span>
+            [hr_major]
+            <div class="wr-replay-count">
+                <span>Replay entries</span>
+                <output id="wrCount" name="result" for="scoresTable">0</output>
+            </div>
+            [hr_major]
+            <div class="wr-selected-player-replay">
+                <span style="font-size:0.8em; color:#4a4a4a; font-style:italic;">This section is a Work In Progress: in the future you will be able to select a replay and see its replay data in this section.</span>
+            </div>
+        </div>
+        <div id="scoresTable"></div>
     </div>
-    <select id="nameDropdown">
-      <option value="" id="dropdown" disabled>Select a name</option>
-    </select>
-  </div>
 </div>
-<div id="scoreInfo">
-  <div id="scoresTable"></div>
-</div>
-
-
-[br]
 
 ## Credits
 [hr_major]

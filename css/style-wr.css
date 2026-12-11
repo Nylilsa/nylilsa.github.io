@@ -1,9 +1,9 @@
 :root {
     --mask-zigzag:
-        conic-gradient(from -135deg at right,
+        conic-gradient(from 45deg at left,
             #0000,
             #000 1deg 89deg,
-            #0000 90deg) right/100% 20px repeat-y;
+            #0000 90deg) left/100% 20px repeat-y;
     --chart-height: 500px;
 }
 
@@ -20,12 +20,13 @@
     transition: all 0.2s linear;
 }
 
-.toggle-buttons button:hover {
+.wr-selectable:hover {
     background-color: var(--clr-default);
     color: var(--clr-text-normal);
 }
 
-.toggle-buttons .selected-full {
+/* it works don't touch it */
+.selected-full.selected-full.selected-full {
     background-color: var(--clr-default);
     color: var(--clr-text-normal);
 }
@@ -111,12 +112,13 @@
 
 .card-game {
     position: relative;
-    min-height: 120px;
-    aspect-ratio: 16 / 9;
-}
-
-.card-game:hover {
-    filter: brightness(120%);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    cursor: pointer;
+    text-align: left;
 }
 
 .card-bg-image {
@@ -138,12 +140,13 @@
     transform: translateX(-50%) translateY(-50%);
 }
 
-.card-zigzag-left {
+.card-zigzag-right {
     -webkit-mask: var(--mask-zigzag);
     mask: var(--mask-zigzag);
     width: 25%;
     position: absolute;
     top: 0;
+    right: 0;
     height: 100%;
 }
 
@@ -152,11 +155,12 @@
     mask: var(--mask-zigzag);
     position: absolute;
     top: 0;
+    right: 0;
     height: 100%;
     width: 25%;
     --size: 0.5rem;
     --dotRadius: 90%;
-    --mask: linear-gradient(to right, rgb(0 0 0), rgb(0 0 0 / 0.5));
+    --mask: linear-gradient(to left, rgb(0 0 0), rgb(0 0 0 / 0.5));
     --dotsColor: 255 255 255;
     --bgSize: calc(var(--size) * 1.3);
     --bgPosition: calc(var(--bgSize) / 2);
@@ -182,11 +186,11 @@
 .card-halftone-right {
     position: absolute;
     top: 0;
-    height: 120px;
+    height: 100%;
     width: 100%;
     --size: 0.3rem;
     --dotRadius: 150%;
-    --mask: linear-gradient(to right, rgb(0 0 0), rgb(0 0 0 / 0.5));
+    --mask: linear-gradient(to left, rgb(0 0 0), rgb(0 0 0 / 0.5));
     --dotsColor: 255 255 255;
     --bgSize: calc(var(--size) * 1.3);
     --bgPosition: calc(var(--bgSize) / 2);
@@ -206,20 +210,8 @@
     flex-grow: 1;
 }
 
-.input-wrapper {
-    display: grid;
-    width: calc(clamp(200px, 30vw, 600px));
-    margin-inline: auto;
-    justify-content: center;
-}
-
-.number-wrapper {
-    display: flex;
-    margin-bottom: 1rem;
-}
-
 output {
-    border: 1px var(--clr-default) solid;
+    /* border: 1px var(--clr-default) solid; */
     padding-inline: 0.5rem;
     display: table-cell;
     vertical-align: middle;
@@ -280,10 +272,153 @@ output {
     .toggle-buttons {
         grid-auto-flow: row;
     }
+
+    #scoreInfo {
+        flex-direction: column;
+    }
+
+    .wr-selected-player {
+        position: relative !important;
+        top: 0 !important;
+    }
 }
 
 @media screen and (max-width: 400px) {
     .all-wr-tables>*>tr>*:nth-child(1) {
         display: none;
     }
+}
+
+.wr-fieldset {
+    margin-block: 1rem;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    border: 1px var(--clr-default) solid;
+
+    &>span {
+        display: block;
+        padding-block: 0.5rem;
+        font-family: var(--ff-primary);
+        font-size: var(--fs-700);
+    }
+}
+
+#wr-game-selector {
+    position: relative;
+}
+
+.wr-game-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.game-names {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+
+    >span {
+        font-family: var(--ff-primary);
+    }
+}
+
+#wr-game-name-jp {
+    font-size: 0.85em;
+}
+
+.wr-dropdown {
+    background-color: var(--clr-background-sub-element);
+    position: absolute;
+    z-index: var(--z-dropdown);
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+
+    & [hidden] {
+        display: none;
+    }
+
+    & .card-game {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        text-align: left;
+
+    }
+}
+
+.wr-player-selector {
+    background-color: var(--clr-background-sub-element);
+    z-index: var(--z-dropdown);
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+
+    & [hidden] {
+        display: none;
+    }
+}
+
+.wr-dropdown,
+.card-game {
+    outline: 1px var(--clr-default) solid;
+    /* cleanup pls*/
+}
+
+.wr-player-search {
+    display: flex;
+    flex-direction: column;
+}
+
+.wr-player-search input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wr-replay-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wr-player-selector {
+    max-height: 200px;
+}
+
+.wr-player-selector button {
+    display: block;
+    width: 100%;
+    padding: 4px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--clr-text-normal);
+    cursor: pointer;
+}
+
+.wr-selected-player {
+    position: sticky;
+    top: 4rem;
+    max-height: 320px;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    border: 1px var(--clr-default) solid;
+    flex-grow: 1;
+    max-width: 420px;
+}
+
+.wr-selected-player span {
+    display: block;
+    font-family: var(--ff-primary);
+    font-size: var(--fs-600);
+}
+
+#scoreInfo {
+    display: flex;
+    gap: 1em;
+    position: relative;
 }

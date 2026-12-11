@@ -24,7 +24,8 @@
   --fs-1300: 2.4rem;
   --z-unset: -1;
   --z-fade: 2;
-  --z-sidebar: 3;
+  --z-dropdown: 3;
+  --z-sidebar: 4;
   --z-header: 5;
   --z-tooltip: 6;
   --sidebar-width: 250px;
@@ -250,7 +251,7 @@ a[target=_blank]:hover::after {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 #fade {
