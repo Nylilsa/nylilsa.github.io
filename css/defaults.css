@@ -47,6 +47,12 @@ table {
 	border-spacing: 0;
 }
 
+:focus-visible {
+    outline: none;
+    border-radius: 1px;
+    box-shadow: 0 0 0 2px #0060df, 0 0 0 3px white;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
