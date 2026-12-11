@@ -883,9 +883,6 @@ function createDropdown(allPlayerData) {
             table.style.marginInline = "auto";
             scoresTable.replaceChildren(table);
         }
-        scoreInfo.style.display = 'flex';
-        scoreInfo.style.position = 'relative';
-        scoreInfo.style.gap = '16px';
     }
 }
 
@@ -901,6 +898,7 @@ function styleToggleSwitch() {
     const state = JSON.parse(localStorage.hideUnverified);
     for (let i = 0; i < 2; i++) {
         const createButton = document.createElement("button");
+        createButton.classList.add('wr-selectable');
         createButton.innerText = options[i];
         createButton.id = ids[i];
         createButton.addEventListener("click", function () {
@@ -942,7 +940,7 @@ function styleGameDifficultyButtons(allDifficulties) {
     const diffSelector = document.getElementById("wr-difficulty-buttons");
     allDifficulties.forEach(difficulty => {
         const createButton = document.createElement("button");
-        createButton.setAttribute("class", difficulty);
+        createButton.classList.add('wr-selectable');
         createButton.innerText = difficulty;
         createButton.dataset.difficulty = difficulty;
         createButton.addEventListener("click", selectDifficulty);

@@ -25,8 +25,8 @@
     color: var(--clr-text-normal);
 }
 
-.wr-player-selector>.selected-full,
-.wr-selectable>.selected-full {
+/* it works don't touch it */
+.selected-full.selected-full.selected-full {
     background-color: var(--clr-default);
     color: var(--clr-text-normal);
 }
@@ -119,10 +119,6 @@
     padding-block: 0.5rem;
     cursor: pointer;
     text-align: left;
-}
-
-.card-game:hover {
-    filter: brightness(120%);
 }
 
 .card-bg-image {
@@ -276,6 +272,15 @@ output {
     .toggle-buttons {
         grid-auto-flow: row;
     }
+
+    #scoreInfo {
+        flex-direction: column;
+    }
+
+    .wr-selected-player {
+        position: relative !important;
+        top: 0 !important;
+    }
 }
 
 @media screen and (max-width: 400px) {
@@ -397,11 +402,13 @@ output {
 
 .wr-selected-player {
     position: sticky;
-    top: 3rem;
+    top: 4rem;
     max-height: 320px;
     padding-inline: 1rem;
     padding-block: 0.5rem;
     border: 1px var(--clr-default) solid;
+    flex-grow: 1;
+    max-width: 420px;
 }
 
 .wr-selected-player span {
@@ -410,7 +417,8 @@ output {
     font-size: var(--fs-600);
 }
 
-.wr-player-table,
-.main-wr-tables {
-    margin-top: 1rem;
+#scoreInfo {
+    display: flex;
+    gap: 1em;
+    position: relative;
 }

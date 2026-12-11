@@ -34,31 +34,31 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
             <span id="wr-game-name" class="game-names"><span id="wr-game-name-en"></span><span id="wr-game-name-jp"></span></span>
         </button>
         <div id="wr-game-list" class="wr-dropdown" role="listbox" aria-label="Select game" hidden>
-            <button type="button" class="card-game" data-game="th01" role="option"></button>
-            <button type="button" class="card-game" data-game="th02" role="option"></button>
-            <button type="button" class="card-game" data-game="th03" role="option"></button>
-            <button type="button" class="card-game" data-game="th04" role="option"></button>
-            <button type="button" class="card-game" data-game="th05" role="option"></button>
-            <button type="button" class="card-game" data-game="th06" role="option"></button>
-            <button type="button" class="card-game" data-game="th07" role="option"></button>
-            <button type="button" class="card-game" data-game="th08" role="option"></button>
-            <button type="button" class="card-game" data-game="th10" role="option"></button>
-            <button type="button" class="card-game" data-game="th11" role="option"></button>
-            <button type="button" class="card-game" data-game="th12" role="option"></button>
-            <button type="button" class="card-game" data-game="th128" role="option"></button>
-            <button type="button" class="card-game" data-game="th13" role="option"></button>
-            <button type="button" class="card-game" data-game="th14" role="option"></button>
-            <button type="button" class="card-game" data-game="th15" role="option"></button>
-            <button type="button" class="card-game" data-game="th16" role="option"></button>
-            <button type="button" class="card-game" data-game="th17" role="option"></button>
-            <button type="button" class="card-game" data-game="th18" role="option"></button>
-            <button type="button" class="card-game" data-game="th20" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th01" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th02" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th03" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th04" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th05" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th06" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th07" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th08" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th10" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th11" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th12" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th128" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th13" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th14" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th15" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th16" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th17" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th18" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th20" role="option"></button>
         </div>
     </div>
     <span>Difficulty Selection</span>
-    <div id="wr-difficulty-buttons" class="toggle-buttons wr-selectable"></div>
+    <div id="wr-difficulty-buttons" class="toggle-buttons"></div>
     <span>Record Verification</span>
-    <div id="wr-toggle-switch" class="toggle-buttons wr-selectable" style="margin-bottom: 1em"></div>
+    <div id="wr-toggle-switch" class="toggle-buttons" style="margin-bottom: 1em"></div>
 </div>
 
 ## Charts & Tables
@@ -96,7 +96,7 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
             </div>
             [hr_major]
             <div class="wr-selected-player-replay">
-                <span>Selected replay</span>
+                <span style="font-size:0.8em; color:#4a4a4a; font-style:italic;">This section is a Work In Progress: in the future you will be able to select a replay and see its replay data in this section.</span>
             </div>
         </div>
         <div id="scoresTable"></div>
