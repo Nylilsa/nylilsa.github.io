@@ -85,7 +85,7 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
     <span>Matching players: <span id="playerTotal"></span></span>
     <!--- todo: make it so japanese name (and aliases but thats for later) are shown in it too--->
     <div id="nameDropdown" class="wr-player-selector"></div>
-    <span>Selected player</span>
+    [hr_major]
     <div id="scoreInfo">
         <div class="wr-selected-player"> <!--use this to display other info, e.g. aggregate by diff or game or first wr/last wr etc etc-->
             <span id="selectedPlayerName">No player selected...</span>
@@ -93,6 +93,10 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
             <div class="wr-replay-count">
                 <span>Replay entries</span>
                 <output id="wrCount" name="result" for="scoresTable">0</output>
+            </div>
+            [hr_major]
+            <div class="wr-selected-player-replay">
+                <span>Selected replay</span>
             </div>
         </div>
         <div id="scoresTable"></div>

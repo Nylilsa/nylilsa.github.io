@@ -396,6 +396,9 @@ output {
 }
 
 .wr-selected-player {
+    position: sticky;
+    top: 3rem;
+    max-height: 320px;
     padding-inline: 1rem;
     padding-block: 0.5rem;
     border: 1px var(--clr-default) solid;

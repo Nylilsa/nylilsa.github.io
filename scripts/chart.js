@@ -822,7 +822,7 @@ function createDropdown(allPlayerData) {
 
         const table = document.createElement("table");
         const tblBody = document.createElement("tbody");
-        const headers = ["#", "Game", "Difficulty", "Shot/Route", "Score", "Player", "Date"];
+        const headers = ["#", "Game", "Difficulty", "Shot/Route", "Score", "Date"];
         for (let j = 0; j < selectedEntries.length; j++) { // rows
             let row = document.createElement("tr");
             const entry = selectedEntries[j];
@@ -871,8 +871,7 @@ function createDropdown(allPlayerData) {
                         }
                         break;
                     }
-                    case 5: { cellText = document.createTextNode(`${fullName}`); break; }
-                    case 6: { cellText = document.createTextNode(`${dateFormatted}`); break; }
+                    case 5: { cellText = document.createTextNode(`${dateFormatted}`); break; }
                     default: { console.error(`Oops, something went wrong.`) }
                 }
                 cell.appendChild(cellText);
@@ -884,7 +883,9 @@ function createDropdown(allPlayerData) {
             table.style.marginInline = "auto";
             scoresTable.replaceChildren(table);
         }
-        scoreInfo.style.display = 'block';
+        scoreInfo.style.display = 'flex';
+        scoreInfo.style.position = 'relative';
+        scoreInfo.style.gap = '16px';
     }
 }
 
