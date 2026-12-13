@@ -78,13 +78,12 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
 [hr_major]
 
 <div class="wr-fieldset">
-    <span>Player search</span>
+    <span>Player search (Matching players: <span id="playerTotal"></span>)</span>
     <div class="wr-player-search">
         <input type="text" id="filterInput" placeholder="Search player by name..." autocomplete="off">
     </div>
-    <span>Matching players: <span id="playerTotal"></span></span>
     <!--- todo: make it so japanese name (and aliases but thats for later) are shown in it too--->
-    <div id="nameDropdown" class="wr-player-selector"></div>
+    <div id="nameDropdown" class="wr-player-selector hidden"></div>
     [hr_major]
     <div id="scoreInfo">
         <div class="wr-selected-player"> <!--use this to display other info, e.g. aggregate by diff or game or first wr/last wr etc etc-->

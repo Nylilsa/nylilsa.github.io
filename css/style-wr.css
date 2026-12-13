@@ -200,7 +200,6 @@
     mix-blend-mode: multiply;
 }
 
-#nameDropdown,
 #filterInput {
     display: block;
     background-color: var(--clr-background-element);
@@ -208,6 +207,16 @@
     padding: 4px;
     border: 1px var(--clr-default) solid;
     flex-grow: 1;
+}
+
+#nameDropdown {
+    position: absolute;
+    left: 1rem;
+    width: calc(100% - 2rem);
+    background-color: var(--clr-background-element);
+    color: var(--clr-text-normal);
+    padding: 4px;
+    border: 1px var(--clr-default) solid;
 }
 
 output {
@@ -294,6 +303,7 @@ output {
     padding-inline: 1rem;
     padding-block: 0.5rem;
     border: 1px var(--clr-default) solid;
+    position: relative;
 
     &>span {
         display: block;
@@ -383,10 +393,6 @@ output {
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
-
-.wr-player-selector {
-    max-height: 200px;
 }
 
 .wr-player-selector button {

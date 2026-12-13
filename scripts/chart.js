@@ -758,6 +758,18 @@ function createDropdown(allPlayerData) {
         if (!button || !dropdown.contains(button)) return;
 
         selectPlayer(button.dataset.id);
+        dropdown.classList.add('hidden');
+    });
+    // Open dropdown when search input is focused
+    filterInput.addEventListener('focus', () => {
+        dropdown.classList.remove('hidden');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', event => {
+        if (!filterInput.contains(event.target) && !dropdown.contains(event.target)) {
+            dropdown.classList.add('hidden');
+        }
     });
 
     // Filter players when typing
