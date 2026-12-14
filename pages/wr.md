@@ -42,6 +42,7 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
             <button type="button" class="card-game wr-selectable" data-game="th06" role="option"></button>
             <button type="button" class="card-game wr-selectable" data-game="th07" role="option"></button>
             <button type="button" class="card-game wr-selectable" data-game="th08" role="option"></button>
+            <button type="button" class="card-game wr-selectable" data-game="th09" role="option"></button>
             <button type="button" class="card-game wr-selectable" data-game="th10" role="option"></button>
             <button type="button" class="card-game wr-selectable" data-game="th11" role="option"></button>
             <button type="button" class="card-game wr-selectable" data-game="th12" role="option"></button>
