@@ -1010,7 +1010,9 @@ function styleGameSelectorButtons() {
         document.getElementById("wr-game-name-en").innerText = names1[game]["en"];
         document.getElementById("wr-game-name-jp").innerText = names1[game]["jp"];
         buttons.forEach(option => {
-            option.setAttribute("aria-selected", option.dataset.game === game);
+            const isSelected = option.dataset.game === game;
+            option.setAttribute("aria-selected", String(isSelected));
+            option.classList.toggle("selected-full", isSelected);
         });
     }
 
@@ -1018,6 +1020,12 @@ function styleGameSelectorButtons() {
         const isOpen = !list.hidden;
         list.hidden = isOpen;
         trigger.setAttribute("aria-expanded", String(!isOpen));
+        if (!isOpen) {
+            const selectedOption = list.querySelector(`[data-game="${globalConfigs.game}"]`);
+            if (selectedOption) {
+                list.scrollTop = selectedOption.offsetTop - 0.3 * list.offsetTop;
+            }
+        }
     });
     document.addEventListener("click", event => {
         if (!selector.contains(event.target)) {

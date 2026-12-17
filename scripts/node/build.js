@@ -228,11 +228,7 @@ let ext = function () {
         replace: "<div class='box' style='max-width:$1px'>$2</div>"
     }
 
-    let you_thief = {
-        type: "lang",
-        regex: /\[thereweresigns=(.*?)\]([^]*?)\[\/butyouignoredthem\]/g,
-        replace: "<div style='$1'>$2</div>"
-    }
+    let you_thief = "You know who you are."
 
     let hl1 = {
         type: "lang",
@@ -349,7 +345,7 @@ let ext = function () {
     }
 
     // order matters: prioritize elements that will be nested within
-    return [ins, no_index, hr_major, hr_minor, hr_custom, br, img, imgcss, img_small, code, title, tip, video, yes, unknown, no, discord, no_content, work_in_progress, specs, what, how, why, why_idk, links, patches, rpy, vid, misc, a, jumpto, sub, box, you_thief, hl1, hl2, key, strike, cite, replay, contributors, canvas, buildCategoriesTable, match, check, cross, gt, lt, amp, collapsed];
+    return [ins, no_index, hr_major, hr_minor, hr_custom, br, img, imgcss, img_small, code, title, tip, video, yes, unknown, no, discord, no_content, work_in_progress, specs, what, how, why, why_idk, links, patches, rpy, vid, misc, a, jumpto, sub, box, hl1, hl2, key, strike, cite, replay, contributors, canvas, buildCategoriesTable, match, check, cross, gt, lt, amp, collapsed];
 }
 
 const converter = new showdown.Converter({

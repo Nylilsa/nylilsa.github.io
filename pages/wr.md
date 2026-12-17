@@ -2,18 +2,6 @@
 # WR History Progression
 [hr_major]  
 
-<!-- [thereweresigns=font-size: 1.25em;border-left-width: 1.5em;border-color: var(--clr-hr-major);border-style: solid;border-width: 1px 1px 1px 0.4em;padding-left: 0.4em;padding-right: 0.2em;padding-block: 0.1em;background-color: var(--clr-background-element);margin-bottom:1em;]
-Hi everyone, <br><br>
-
-[strike]This WR History page has not been updated since September 2025, and I am well-aware of it. I have been in the process of making big changes to the backend of this. Please bear in mind this is mainly done by one individual who also has their own things going on.[/strike] <br><br>
-
-UPDATE (2026-10-14) The backend changes have been finished. A lot of categories have been updated, but some are still missing (I know PC98, PoFV and FW need lots of work). There are likely some major mistakes in the WR history because of this new system. For such cases, please contact me personally regarding any mistakes. Thank you very much for your patience. <br><br>
-
-For inquiries regarding this webpage, please [jumpto=/me/contact]contact me[/jumpto]. I really appreciate all the support and positive comments I've received, thank you everyone for who has supported my site and I <3
-
-[/butyouignoredthem] -->
-
-
 A comprehensive Touhou world records tracker, updated every so often. This page includes an interactive graph and a table of your selected game. For best viewing experience I recommend viewing this on [hl2]desktop[/hl2]. A few columns are [hl2]hidden[/hl2] in the table due to the small width of mobile.
 
 [hl2]This is not a scoreboard[/hl2], but this page has [hl2]replay support[/hl2] for the WR entries ! If you are looking for more replays that are not WR entries, you could take a look at one of the following websites:
@@ -23,7 +11,9 @@ A comprehensive Touhou world records tracker, updated every so often. This page 
 4. [a=https://thscore.pndsng.com/index.php]裏スコボみたいなメモ書き[/a] - by pndsng
 5. [a=https://www.puresign.tokyo/index.html]けーろだ　-K- Uploader[/a] - by Yumiya
 
-If there are any inaccuracies on this page, or if you have a missing replay, then please [jumpto=/me/contact]contact me[/jumpto] about it !
+Currently, for every replay the maximum [hl2]slowdown threshold is set at 3.00%[/hl2], that is, any replay with over 3.00% is rejected automatically and are not included. This threshold may change for each individual game in the future depending on player feedback. 
+
+If there are any inaccuracies on this page, or if you have a missing replay, then please [jumpto=/me/contact]contact me[/jumpto] about it !!! Or if you just want to say hi and ask me things about this, I am always open for a chat !
 
 ## Dataset selection
 <div class="wr-fieldset">
