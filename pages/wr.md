@@ -96,6 +96,8 @@ If there are any inaccuracies on this page, or if you have a missing replay, the
 ## Credits
 [hr_major]
 
-Major thanks to all these wonderful people for having contributed to the data to this project !
+A special thank you to [a=https://www.youtube.com/channel/UCVZ07KKLFIJp4bNGgjNLsIw]KirbyComment[/a], he has contributed so much that he deserves his own section. Without him, hundreds of records would not be here and so many more mistakes would have still existed in this project. His efforts have genuinely been invaluable for this project for all games, as he has helped with virtually every Touhou game.
+
+Of course, a thank you to all these wonderful people who have also contributed data to this project !
 
 [contributors=1]
