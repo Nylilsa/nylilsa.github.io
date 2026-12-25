@@ -2,6 +2,11 @@
     background-color: var(--clr-background-hljs);
 }
 
+.hljs > span {
+    width: 100%;
+    display: inline-block;
+}
+
 .hljs-number {
     color: #a9b881;
 }

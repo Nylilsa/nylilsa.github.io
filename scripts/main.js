@@ -272,7 +272,6 @@ async function navigate(url, push = true) {
 }
 
 function newPage(doc) {
-    hljs.highlightAll();
     document.title = doc?.title;
     initCanvasPage();
 }
@@ -314,7 +313,6 @@ function init() {
     initSidebarVisibility();
     initListeners();
     initCanvasPage();
-    hljs.highlightAll();
 }
 
 init();

@@ -419,6 +419,26 @@ code {
     width: calc(max(1em, 1rem));
 }
 
+.line-number {
+    display: inline-block;
+    width: 2em;
+    padding-right: 0.8em;
+    text-align: right;
+    color: var(--clr-dark-grey);
+    user-select: none;
+    border-right: 1px solid var(--clr-border);
+}
+
+.code-line.highlighted .line-number {
+    color: var(--clr-text-code);
+}
+
+.code-line.highlighted {
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 1px solid var(--clr-default);
+}
+
+
 table {
     border-collapse: collapse;
     font-size: var(--fs-500);

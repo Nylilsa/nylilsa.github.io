@@ -2,6 +2,7 @@ const { JSDOM } = require("jsdom");
 const fs = require("fs");
 const path = require("path");
 const showdown = require("showdown");
+const hljs = require("highlight.js");
 // const ext = require("../showdown-ext");
 const { names1, videoFunction, matchText, colorRGB, replayFunction, hrCustom, colorHex } = require("./build-helper");
 const { initCategoriesTable } = require("../init-categories-table.js");
@@ -79,10 +80,61 @@ let ext = function () {
         replace: '<img title="$1" style="cursor:pointer; margin: 5px;" onclick="window.open(\'$1\')" src="$1">'
     }
 
-    let code = {
+    let codeold = {
         type: "lang",
         regex: /\[code\]([^]+?)\[\/code\]/g,
         replace: "<pre><code class='code language-c mono'>$1</code></pre>"
+    }
+    let code = {
+        type: "lang",
+        regex: /\[code(?:\s+([^\]]*))?\]([^]+?)\[\/code\]/g,
+        replace: function (match, attributes = "", content) {
+            const highlighted = hljs.highlight(content, { language: "c" }).value;
+            const highlightMatch = attributes.match(/highlight=["']([^"']*)["']/);
+            const highlightedLines = new Set();
+            if (highlightMatch) {
+                for (const part of highlightMatch[1].split(",")) {
+                    const [start, end = start] = part.split("-").map(Number);
+                    if (Number.isInteger(start) && Number.isInteger(end) && start > 0 && end >= start) {
+                        for (let i = start; i <= end; i++) {
+                            highlightedLines.add(i);
+                        }
+                    }
+                }
+            }
+            const lines = highlighted.replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
+            const dom = new JSDOM();
+            const document = dom.window.document;
+            const wrapper = document.createElement("div");
+            const pre = document.createElement("pre");
+            const codeElement = document.createElement("code");
+            codeElement.classList.add("code", "language-c", "mono", "hljs");
+
+            lines.forEach((line, index) => {
+                const number = index + 1;
+                const lineElement = document.createElement("span");
+                lineElement.classList.add("code-line");
+                if (highlightedLines.has(number)) {
+                    lineElement.classList.add("highlighted");
+                }
+                const lineNumber = document.createElement("span");
+                lineNumber.classList.add("line-number");
+                lineNumber.textContent = number;
+
+                const lineContent = document.createElement("span");
+                const fragment = JSDOM.fragment(line || " ");
+                lineContent.appendChild(fragment);
+                lineElement.append(lineNumber, lineContent);
+                codeElement.appendChild(lineElement);
+
+                if (index < lines.length - 1) {
+                    codeElement.appendChild(document.createTextNode("\n"));
+                }
+            });
+            pre.appendChild(codeElement);
+            wrapper.appendChild(pre);
+            return wrapper.outerHTML;
+        }
     }
 
     let title = {
